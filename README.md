@@ -4,12 +4,12 @@ Check whitespace in native Terraform `.tf` files with TFLint 0.63.1 or later.
 
 ## Installation
 
-Add this to `.tflint.hcl`, then run `tflint --init` after the release is available.
+Add this to `.tflint.hcl`, then run `tflint --init`.
 
 ```hcl
 plugin "whitespace" {
   enabled   = true
-  version   = "0.1.0"
+  version   = "1.0.0"
   source    = "github.com/hiivemarkets/tflint-ruleset-whitespace"
   signature = "attestation"
 }

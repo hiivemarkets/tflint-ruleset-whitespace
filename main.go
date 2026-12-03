@@ -11,7 +11,7 @@ func main() {
 	plugin.Serve(&plugin.ServeOpts{
 		RuleSet: &tflint.BuiltinRuleSet{
 			Name:    "whitespace",
-			Version: "0.1.0",
+			Version: "1.0.0",
 			Rules:   []tflint.Rule{rules.NewBlockSpacingRule()},
 		},
 	})
