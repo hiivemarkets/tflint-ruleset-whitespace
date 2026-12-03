@@ -1,57 +1,22 @@
-# TFLint Ruleset Template
-[![Build Status](https://github.com/terraform-linters/tflint-ruleset-template/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/terraform-linters/tflint-ruleset-template/actions)
+# TFLint Whitespace Ruleset
 
-This is a template repository for building a custom ruleset. You can create a plugin repository from "Use this template". See also [Writing Plugins](https://github.com/terraform-linters/tflint/blob/master/docs/developer-guide/plugins.md).
-
-## Requirements
-
-- TFLint v0.46+
+Check whitespace in native Terraform `.tf` files with TFLint 0.63.1 or later.
 
 ## Installation
 
-TODO: This template repository does not contain release binaries, so this installation will not work. Please rewrite for your repository. See the "Building the plugin" section to get this template ruleset working.
-
-You can install the plugin with `tflint --init`. Declare a config in `.tflint.hcl` as follows:
+Add this to `.tflint.hcl`, then run `tflint --init` after the release is available.
 
 ```hcl
-plugin "template" {
-  enabled = true
-
-  version = "0.1.0"
-  source  = "github.com/terraform-linters/tflint-ruleset-template"
+plugin "whitespace" {
+  enabled   = true
+  version   = "0.1.0"
+  source    = "github.com/hiivemarkets/tflint-ruleset-whitespace"
+  signature = "attestation"
 }
 ```
 
-## Rules
+`whitespace_block_spacing` rejects leading blank lines and requires exactly one blank line between adjacent sibling blocks, including nested blocks. It leaves gaps with comments or attributes alone. Run `tflint --fix --only=whitespace_block_spacing` to fix violations.
 
-|Name|Description|Severity|Enabled|Link|
-| --- | --- | --- | --- | --- |
-|aws_instance_example_type|Example rule for accessing and evaluating top-level attributes|ERROR|✔||
-|aws_s3_bucket_example_lifecycle_rule|Example rule for accessing top-level/nested blocks and attributes under the blocks|ERROR|✔||
-|google_compute_ssl_policy|Example rule with a custom rule config|WARNING|✔||
-|terraform_backend_type|Example rule for accessing other than resources|ERROR|✔||
+## Local development
 
-## Building the plugin
-
-Clone the repository locally and run the following command:
-
-```
-$ make
-```
-
-You can easily install the built plugin with the following:
-
-```
-$ make install
-```
-
-You can run the built plugin like the following:
-
-```
-$ cat << EOS > .tflint.hcl
-plugin "template" {
-  enabled = true
-}
-EOS
-$ tflint
-```
+Run `make test` and `make build` with Go 1.26.4 or later. To test the local binary in a Terraform module, set `TFLINT_PLUGIN_DIR` to the absolute path of this checkout and omit `version`, `source`, and `signature` from the plugin block.
