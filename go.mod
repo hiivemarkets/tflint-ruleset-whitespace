@@ -3,7 +3,7 @@ module github.com/hiivemarkets/tflint-ruleset-whitespace
 go 1.26.4
 
 require (
-	github.com/hashicorp/hcl/v2 v2.24.0
+	github.com/hashicorp/hcl/v2 v2.25.0
 	github.com/terraform-linters/tflint-plugin-sdk v0.25.0
 )
 
